@@ -8,6 +8,7 @@
   const N = { hi: 'अश्विनी,भरणी,कृत्तिका,रोहिणी,मृगशिरा,आर्द्रा,पुनर्वसु,पुष्य,आश्लेषा,मघा,पूर्वा फाल्गुनी,उत्तरा फाल्गुनी,हस्त,चित्रा,स्वाती,विशाखा,अनुराधा,ज्येष्ठा,मूल,पूर्वाषाढ़ा,उत्तराषाढ़ा,श्रवण,धनिष्ठा,शतभिषा,पूर्वा भाद्रपद,उत्तरा भाद्रपद,रेवती'.split(','),
     en: 'Ashwini,Bharani,Krittika,Rohini,Mrigashira,Ardra,Punarvasu,Pushya,Ashlesha,Magha,Purva Phalguni,Uttara Phalguni,Hasta,Chitra,Swati,Vishakha,Anuradha,Jyeshtha,Mula,Purva Ashadha,Uttara Ashadha,Shravana,Dhanishta,Shatabhisha,Purva Bhadrapada,Uttara Bhadrapada,Revati'.split(',') };
   const DEITY = { hi: ['सूर्य देव', 'भगवान शिव', 'हनुमान जी', 'श्री गणेश', 'भगवान विष्णु', 'माँ लक्ष्मी और माँ दुर्गा', 'शनि देव और हनुमान जी'], en: ['Surya Dev', 'Lord Shiva', 'Hanuman Ji', 'Shri Ganesh', 'Lord Vishnu', 'Maa Lakshmi and Maa Durga', 'Shani Dev and Hanuman Ji'] };
+  const GR = ['care', 'mid', 'good', 'good', 'care', 'good', 'care'], GN = { hi: { good: 'शुभ', mid: 'सामान्य', care: 'सावधानी' }, en: { good: 'good', mid: 'neutral', care: 'caution' } };
   const C = { hi: ['उद्वेग', 'चर', 'लाभ', 'अमृत', 'काल', 'शुभ', 'रोग'], en: ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'] };
   // Sunday first
   const RAHU = [7, 1, 6, 4, 5, 3, 2], YAMA = [4, 3, 2, 1, 0, 6, 5], GUL = [6, 5, 4, 3, 2, 1, 0], CH = [0, 3, 6, 2, 5, 1, 4];
@@ -55,12 +56,15 @@
     const nm = (c, lang) => c[lang];
     function table(f, lang, base) {
       const h = lang === 'hi', L = base + (h ? '' : '/en');
-      const rows = [[h ? 'तिथि' : 'Tithi', f.tithi + (f.tithiEnd ? (h ? `, ${f.tithiEnd} तक` : `, until ${f.tithiEnd}`) : '')], [h ? 'पक्ष और मास' : 'Paksha and month', f.paksha + ', ' + f.month], [h ? 'नक्षत्र (सूर्योदय पर)' : 'Nakshatra (at sunrise)', f.nak], [h ? 'वार' : 'Weekday', f.weekday],
-        [h ? 'सूर्योदय' : 'Sunrise', clock(f.rise)], [h ? 'सूर्यास्त' : 'Sunset', clock(f.set)], [h ? 'ब्रह्म मुहूर्त' : 'Brahma Muhurat', span(f.brahma, lang)], [h ? 'अभिजीत मुहूर्त' : 'Abhijit Muhurat', f.abhijit ? span(f.abhijit, lang) : (h ? 'बुधवार को नहीं माना जाता' : 'Not taken on Wednesday')],
-        [h ? 'राहु काल' : 'Rahu Kaal', span(f.rahu, lang)], [h ? 'यमगंड' : 'Yamaganda', span(f.yama, lang)], [h ? 'गुलिक काल' : 'Gulika Kaal', span(f.gulika, lang)], [h ? 'आज की पूजा' : 'Worship of the day', f.deity]];
+      const till = f.tithiEnd ? (h ? f.tithiEnd + ' तक' : 'until ' + f.tithiEnd) : '';
+      const key = [[h ? 'तिथि' : 'Tithi', f.tithi, till], [h ? 'नक्षत्र' : 'Nakshatra', f.nak, h ? 'सूर्योदय के समय' : 'at sunrise'], [h ? 'सूर्योदय' : 'Sunrise', clock(f.rise), ''], [h ? 'सूर्यास्त' : 'Sunset', clock(f.set), ''],
+        [h ? 'अभिजीत मुहूर्त' : 'Abhijit Muhurat', f.abhijit ? span(f.abhijit, lang) : (h ? 'आज नहीं' : 'Not today'), f.abhijit ? (h ? 'शुभ माना जाता है' : 'considered good') : (h ? 'बुधवार को नहीं माना जाता' : 'not taken on Wednesday'), 'good'], [h ? 'राहु काल' : 'Rahu Kaal', span(f.rahu, lang), h ? 'सावधानी का समय' : 'time of caution', 'care']];
+      const rows = [[h ? 'पक्ष और मास' : 'Paksha and month', f.paksha + ', ' + f.month], [h ? 'वार' : 'Weekday', f.weekday],
+        [h ? 'ब्रह्म मुहूर्त' : 'Brahma Muhurat', span(f.brahma, lang)],
+        [h ? 'यमगंड' : 'Yamaganda', span(f.yama, lang)], [h ? 'गुलिक काल' : 'Gulika Kaal', span(f.gulika, lang)], [h ? 'आज की पूजा' : 'Worship of the day', f.deity]];
       const fs = f.fest.length ? `<p class="fest"><b>${h ? 'व्रत और पर्व' : 'Vrat and festival'}:</b> ` + f.fest.map(x => `<a href="${L}/vrat/${x.s}/">${x.n}</a>`).join(', ') + '</p>' : '';
-      const C2 = (n) => f.ch.filter(x => x[3] === n).map(x => `<tr data-a="${Math.round(x[1])}" data-b="${Math.round(x[2])}"><th scope="row">${C[lang][x[0]]}</th><td>${span([x[1], x[2]], lang)}</td></tr>`).join('');
-      return `<h2>${f.weekday}, ${f.date}, ${nm(f.city, lang)}</h2>${fs}<table>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
+      const C2 = (n) => f.ch.filter(x => x[3] === n).map(x => `<tr data-a="${Math.round(x[1])}" data-b="${Math.round(x[2])}"><th scope="row">${C[lang][x[0]]} <small class="${GR[x[0]]}">${GN[lang][GR[x[0]]]}</small></th><td>${span([x[1], x[2]], lang)}</td></tr>`).join('');
+      return `<h2>${f.weekday}, ${f.date}, ${nm(f.city, lang)}</h2>${fs}<dl class="key">${key.map(k => `<div${k[3] ? ` class="${k[3]}"` : ''}><dt>${k[0]}</dt><dd>${k[1].replace(/ (AM|PM)/g, '&nbsp;$1')}${k[2] ? ` <small>${k[2]}</small>` : ''}</dd></div>`).join('')}</dl><table>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
 <h2>${h ? 'चौघड़िया' : 'Choghadiya'}</h2><p class="m">${h ? 'शुभ, लाभ और अमृत अच्छे माने जाते हैं, चर सामान्य है। उद्वेग, काल और रोग में सावधानी मानी जाती है।' : 'Shubh, Labh and Amrit are considered good, Char is neutral. Udveg, Kaal and Rog are times of caution.'}</p><div class="two"><div><h3>${h ? 'दिन' : 'Day'}</h3><table>${C2(0)}</table></div><div><h3>${h ? 'रात' : 'Night'}</h3><table>${C2(1)}</table></div></div>`;
     }
     function qa(f, lang) { // direct answers in plain sentences
@@ -79,7 +83,7 @@
     const full = (f, lang, base) => table(f, lang, base) + src(f, lang) + `<section class="qa">${qa(f, lang).map((x, i) => `<details${i ? '' : ' open'}><summary><h3>${x[0]}</h3></summary><p>${x[1]}</p></details>`).join('')}</section>`;
     function cityTable(day, lang, base) {
       const h = lang === 'hi', L = base + (h ? '' : '/en');
-      return `<table><tr><th>${h ? 'शहर' : 'City'}</th><th>${h ? 'सूर्योदय' : 'Sunrise'}</th><th>${h ? 'सूर्यास्त' : 'Sunset'}</th><th>${h ? 'राहु काल' : 'Rahu Kaal'}</th></tr>` + cities.map(c => { const f = facts(day, c.s, lang); return `<tr><td><a href="${L}/panchang/${c.s}/">${nm(c, lang)}</a></td><td>${clock(f.rise)}</td><td>${clock(f.set)}</td><td>${span(f.rahu, lang)}</td></tr>`; }).join('') + '</table>';
+      return `<table class="city"><tr><th>${h ? 'शहर' : 'City'}</th><th>${h ? 'सूर्योदय' : 'Sunrise'}</th><th>${h ? 'सूर्यास्त' : 'Sunset'}</th><th>${h ? 'राहु काल' : 'Rahu Kaal'}</th></tr>` + cities.map(c => { const f = facts(day, c.s, lang); return `<tr><td><a href="${L}/panchang/${c.s}/">${nm(c, lang)}</a></td><td>${clock(f.rise)}</td><td>${clock(f.set)}</td><td>${span(f.rahu, lang)}</td></tr>`; }).join('') + '</table>';
     }
     return { facts, table, full, qa, cityTable, src, at };
   }

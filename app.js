@@ -8,8 +8,8 @@ if(art){
  let z=get('db_zoom',100);const zoom=()=>{art.style.setProperty('--z',z/100);put('db_zoom',z)};if(z!==100)zoom();
  btn('A−',()=>{z=Math.max(85,z-10);zoom()}).setAttribute('aria-label',X('अक्षर छोटे करें','Smaller text'));btn('A+',()=>{z=Math.min(170,z+10);zoom()}).setAttribute('aria-label',X('अक्षर बड़े करें','Larger text'));
  const S=window.speechSynthesis;
- if(S&&window.SpeechSynthesisUtterance){let on=false,run=0;const off=b=>{on=false;run++;S.cancel();b.textContent=X('पढ़कर सुनाएँ','Read aloud');art.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))};
-  btn(X('पढ़कर सुनाएँ','Read aloud'),b=>{if(on)return off(b);on=true;const me=++run;b.textContent=X('रोकें','Stop');
+ if(S&&window.SpeechSynthesisUtterance){let on=false,run=0;const off=b=>{on=false;run++;S.cancel();b.textContent=X('सुनें','Listen');art.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))};
+  btn(X('सुनें','Listen'),b=>{if(on)return off(b);on=true;const me=++run;b.textContent=X('रोकें','Stop');
    const ps=[...art.querySelectorAll('.lead,.v .t,.v .m,article>p,article>ol li,article>ul:not(.list) li,#tx p,article>h2')].filter(e=>e.offsetParent&&!e.closest('.app,.qa'));let i=0;
    const next=()=>{if(me!==run)return;art.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));const e=ps[i++];if(!e)return off(b);e.classList.add('now');e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     const u=new SpeechSynthesisUtterance(e.innerText.replace(/[।॥|]+[०-९0-9.]*[।॥|]*/g,'। '));u.lang=(e.lang==='hi'||hi)?'hi-IN':'en-IN';const v=S.getVoices().filter(q=>q.lang.replace('_','-').startsWith(u.lang.slice(0,2)));u.voice=v.find(q=>q.lang.replace('_','-')===u.lang)||v[0]||null;u.rate=.85;u.onend=next;u.onerror=()=>{if(me===run)off(b)};S.speak(u)};S.cancel();next()});
