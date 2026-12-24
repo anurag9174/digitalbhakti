@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-24",
+ "city": "New Delhi",
+ "timezone": "Asia/Kolkata",
+ "weekday": "Thursday",
+ "tithi": "Pratipada",
+ "tithiUntil": "3:07 AM (next day)",
+ "paksha": "Krishna Paksha",
+ "month": "Pausha",
+ "nakshatraAtSunrise": "Ardra",
+ "sunrise": "7:10 AM",
+ "sunset": "5:30 PM",
+ "brahmaMuhurat": "5:20 AM to 6:15 AM",
+ "abhijitMuhurat": "11:59 AM to 12:40 PM",
+ "rahuKaal": "1:37 PM to 2:55 PM",
+ "festivals": [],
+ "source": "https://anurag9174.github.io/digitalbhakti/en/panchang/"
+}

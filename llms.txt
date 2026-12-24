@@ -1,0 +1,40 @@
+# Digital Bhakti (डिजिटल भक्ति)
+
+> Hindu devotional website and Android app in Hindi and English: daily panchang, vrat and festival dates, vrat katha, puja vidhi, chalisa, aarti, stotra, granths with meanings, a 108-bead online jap counter and live darshan.
+
+## Today, 24 December 2026 (New Delhi, IST)
+
+- What is today's tithi? Today, 24 December 2026 (Thursday), is Pratipada of Krishna Paksha in the month of Pausha, until 3:07 AM (next day).
+- What time are sunrise and sunset in New Delhi today? On 24 December 2026, sunrise in New Delhi is at 7:10 AM and sunset at 5:30 PM.
+- When is Rahu Kaal in New Delhi today? On 24 December 2026, Rahu Kaal in New Delhi is 1:37 PM to 2:55 PM.
+- What is the shubh muhurat today? Abhijit Muhurat is 11:59 AM to 12:40 PM. Brahma Muhurat is 5:20 AM to 6:15 AM.
+- Which vrat or festival is today? There is no major vrat or festival in our list today. Thursday is traditionally the day of Lord Vishnu.
+- What is today's nakshatra? The nakshatra at sunrise today is Ardra.
+
+## आज, 24 दिसंबर 2026 (नई दिल्ली)
+
+- आज कौन सी तिथि है? आज, 24 दिसंबर 2026 (गुरुवार) को पौष मास, कृष्ण पक्ष की प्रतिपदा तिथि है, जो 3:07 AM (अगले दिन) तक है।
+- आज नई दिल्ली में सूर्योदय और सूर्यास्त कितने बजे है? 24 दिसंबर 2026 को नई दिल्ली में सूर्योदय 7:10 AM और सूर्यास्त 5:30 PM पर है।
+- आज नई दिल्ली में राहु काल कब है? 24 दिसंबर 2026 को नई दिल्ली में राहु काल 1:37 PM से 2:55 PM तक है।
+- आज का शुभ मुहूर्त क्या है? अभिजीत मुहूर्त 11:59 AM से 12:40 PM तक और ब्रह्म मुहूर्त 5:20 AM से 6:15 AM तक है।
+- आज कौन सा व्रत या त्योहार है? आज हमारी सूची में कोई बड़ा व्रत या त्योहार नहीं है। गुरुवार को परंपरा से भगवान विष्णु की पूजा की जाती है।
+- आज कौन सा नक्षत्र है? आज सूर्योदय के समय आर्द्रा नक्षत्र है।
+
+## Pages
+
+- [Today's panchang: tithi, nakshatra, choghadiya, Rahu Kaal, for 76 cities](https://anurag9174.github.io/digitalbhakti/en/panchang/) · Hindi: https://anurag9174.github.io/digitalbhakti/panchang/
+- [Sunrise and sunset today in Indian cities](https://anurag9174.github.io/digitalbhakti/en/sunrise-sunset/) · Hindi: https://anurag9174.github.io/digitalbhakti/sunrise-sunset/
+- [Hindu calendar 2027 with all vrats and festivals](https://anurag9174.github.io/digitalbhakti/en/calendar-2027/) · Hindi: https://anurag9174.github.io/digitalbhakti/calendar-2027/
+- [Vrats and festivals: dates, puja vidhi, katha, rules](https://anurag9174.github.io/digitalbhakti/en/vrat/) · Hindi: https://anurag9174.github.io/digitalbhakti/vrat/
+- [Vrat kathas](https://anurag9174.github.io/digitalbhakti/en/vrat-katha/) · Hindi: https://anurag9174.github.io/digitalbhakti/vrat-katha/
+- [Puja at home, step by step](https://anurag9174.github.io/digitalbhakti/en/puja-vidhi/) · Hindi: https://anurag9174.github.io/digitalbhakti/puja-vidhi/
+- [Chalisas with meaning](https://anurag9174.github.io/digitalbhakti/en/chalisa/) · Hindi: https://anurag9174.github.io/digitalbhakti/chalisa/
+- [Aartis with meaning](https://anurag9174.github.io/digitalbhakti/en/aarti/) · Hindi: https://anurag9174.github.io/digitalbhakti/aarti/
+- [Stotras with meaning](https://anurag9174.github.io/digitalbhakti/en/stotra/) · Hindi: https://anurag9174.github.io/digitalbhakti/stotra/
+- [Bhagavad Gita, Ramcharitmanas, Sundarkand, Durga Saptashati, 108 names, stories](https://anurag9174.github.io/digitalbhakti/en/granth/) · Hindi: https://anurag9174.github.io/digitalbhakti/granth/
+- [Online 108-bead jap counter with music](https://anurag9174.github.io/digitalbhakti/en/jap-counter/) · Hindi: https://anurag9174.github.io/digitalbhakti/jap-counter/
+- [Live aarti and darshan, aarti times of temples](https://anurag9174.github.io/digitalbhakti/en/live-aarti/) · Hindi: https://anurag9174.github.io/digitalbhakti/live-aarti/
+- [Guides: meditation, mantra jap, rahu kaal, kundli, vastu, char dham](https://anurag9174.github.io/digitalbhakti/en/gyan/) · Hindi: https://anurag9174.github.io/digitalbhakti/gyan/
+- [About and contact](https://anurag9174.github.io/digitalbhakti/en/about/) · Hindi: https://anurag9174.github.io/digitalbhakti/about/
+- [Today's panchang as JSON](https://anurag9174.github.io/digitalbhakti/today.json)
+- [Android app on Google Play](https://play.google.com/store/apps/details?id=com.digitalbhakti.app)

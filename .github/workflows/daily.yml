@@ -1,0 +1,29 @@
+# Writes today's panchang into the pages. GitHub may start a timer late, so there are a few tries; a try without a change does nothing.
+name: Daily panchang
+on:
+  schedule:
+    - cron: '35 18 * * *'
+    - cron: '5 20 * * *'
+    - cron: '35 22 * * *'
+    - cron: '35 0 * * *'
+    - cron: '35 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: daily
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/daily.js
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "already today"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Panchang $(TZ=Asia/Kolkata date +%F)"
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
