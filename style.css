@@ -124,3 +124,11 @@ th small{font-weight:400;font-size:15.5px;border-radius:20px;padding:1px 10px;ma
 @media(max-width:600px){.city td:last-child{white-space:normal}.city td:first-child{white-space:normal}}
 nav a:hover,nav [aria-current],.v small{color:var(--deep)}
 @media(max-width:360px){.city td{white-space:normal!important}.city{font-size:15px}.city th,.city td{padding-right:5px}}
+/* the mala alone on top, big and round; everything else below it (owner, 24 Dec 2026) */
+.jap{display:block}#mala{width:min(660px,100%,82vh)}.num b{font-size:clamp(64px,19vw,122px)}.num i{font-size:22px}.up{font-size:23px}.say{font-size:clamp(25px,4vw,34px);font-family:Head,Text,sans-serif;color:var(--deep);margin:0}
+.panel{max-width:760px;margin:22px auto 0}.jw>.lead{max-width:760px;margin:30px auto}.jw>.qa,.jw>.app{max-width:760px;margin-left:auto;margin-right:auto}
+.dhyan .say{color:#FFD27A}.dhyan #mala{width:min(660px,100%,70vh)}
+@media(min-width:700px){body:not(.dhyan) .acts{grid-template-columns:repeat(4,1fr)}.panel{padding:28px 34px}}
+@media(max-width:820px){.stage{margin:0 -14px}#mala{width:min(660px,100%)}.jw>h1{font-size:25px}}
+.hint{margin-top:-10px}
+@media(min-width:821px){.jw>h1{font-size:28px;margin:0}.jw>.crumb{padding-top:23px}.say{font-size:28px;min-height:1.4em;line-height:1.4}body:not(.dhyan) #mala{width:clamp(360px,calc((100vh - 241px)*1.06),660px)}}
