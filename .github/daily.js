@@ -8,10 +8,11 @@ function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
 function page(f) {
   const a = fs.readFileSync(f, 'utf8'), m = a.match(/<!--D (\w+) (\w+) ([\w-]+)-->/); if (!m) return;
   const [, kind, lang, city] = m, F = p.facts(day, city, lang), h = lang === 'hi', c = F.city[lang], ts = P.clock(F.rise), te = P.clock(F.set), q = p.qa(F, lang);
-  const html = kind === 'full' ? p.full(F, lang, B) : kind === 'sun' ? `<h2>${F.weekday}, ${F.date}</h2>` + p.cityTable(day, lang, B)
+  const html = kind === 'full' ? p.full(F, lang, B) : kind === 'sun' ? `<h2>${F.weekday}, ${F.date}</h2>` + p.src(F, lang) + p.cityTable(day, lang, B)
     : `<p class="today"><b>${F.date}, ${F.weekday}.</b> ${q[0][1]} ${q[1][1]} ${q[2][1]}</p>`;
   let o = a.replace(/(<!--D [^>]*-->)[\s\S]*?(<!--\/D-->)/, (_, x, y) => x + html + y);
   if (kind !== 'line') {
+    o = o.replace(/<script type="application\/ld\+json" id="day">.*?<\/script>\n?/, '').replace('</head>', () => `<script type="application/ld+json" id="day">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', url: U + '/' + path.relative(R, path.dirname(f)).replace(/\\/g, '/') + '/', inLanguage: lang, dateModified: day, publisher: { '@type': 'Organization', name: 'Digital Bhakti' } })}</script>\n</head>`);
     const main = !/\/panchang\/[^/]+\/index\.html$/.test(f.replace(/\\/g, '/'));
     const t = kind === 'sun' ? (h ? `आज का सूर्योदय और सूर्यास्त, ${F.date}: सभी शहर` : `Sunrise and Sunset Today, ${F.date}: All Cities`) : h ? `आज का पंचांग${main ? '' : ' ' + c}, ${F.date}: तिथि, राहु काल` : `Today's Panchang${main ? '' : ' ' + c}, ${F.date}: Tithi, Rahu Kaal`;
     const d = h ? `${F.date}: ${F.tithi}, ${F.paksha}, ${F.nak} नक्षत्र। ${c} में सूर्योदय ${ts}, सूर्यास्त ${te}, राहु काल ${P.clock(F.rahu[0])} से।` : `${F.date}: ${F.tithi}, ${F.paksha}, ${F.nak} nakshatra. ${c}: sunrise ${ts}, sunset ${te}, Rahu Kaal from ${P.clock(F.rahu[0])}.`;

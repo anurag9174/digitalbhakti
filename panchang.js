@@ -74,12 +74,14 @@
         ['What is the shubh muhurat today?', (f.abhijit ? `Abhijit Muhurat is ${span(f.abhijit, lang)}. ` : 'Abhijit Muhurat is not taken on Wednesday. ') + `Brahma Muhurat is ${span(f.brahma, lang)}.`],
         ['Which vrat or festival is today?', fs ? `Today is ${fs}.` : `There is no major vrat or festival in our list today. ${f.weekday} is traditionally the day of ${f.deity}.`], ["What is today's nakshatra?", `The nakshatra at sunrise today is ${f.nak}.`]];
     }
-    const full = (f, lang, base) => table(f, lang, base) + `<section class="qa">${qa(f, lang).map(x => `<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}</section>`;
+    const src = (f, lang) => lang === 'hi' ? `<p class="m">अंतिम अपडेट: <time datetime="${f.day}">${f.date}</time>। गणना: डिजिटल भक्ति ऐप का अपना पंचांग, सूर्य और चंद्र की स्थिति से (लाहिड़ी अयनांश)। दूसरे शहरों का सूर्योदय और सूर्यास्त NOAA के सूत्र से।</p>`
+      : `<p class="m">Last updated: <time datetime="${f.day}">${f.date}</time>. Worked out by the Digital Bhakti app's own panchang from the positions of the Sun and Moon (Lahiri ayanamsa). Sunrise and sunset of other cities use the NOAA formula.</p>`;
+    const full = (f, lang, base) => table(f, lang, base) + src(f, lang) + `<section class="qa">${qa(f, lang).map(x => `<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}</section>`;
     function cityTable(day, lang, base) {
       const h = lang === 'hi', L = base + (h ? '' : '/en');
       return `<table><tr><th>${h ? 'शहर' : 'City'}</th><th>${h ? 'सूर्योदय' : 'Sunrise'}</th><th>${h ? 'सूर्यास्त' : 'Sunset'}</th><th>${h ? 'राहु काल' : 'Rahu Kaal'}</th></tr>` + cities.map(c => { const f = facts(day, c.s, lang); return `<tr><td><a href="${L}/panchang/${c.s}/">${nm(c, lang)}</a></td><td>${clock(f.rise)}</td><td>${clock(f.set)}</td><td>${span(f.rahu, lang)}</td></tr>`; }).join('') + '</table>';
     }
-    return { facts, table, full, qa, cityTable, at };
+    return { facts, table, full, qa, cityTable, src, at };
   }
   const api = { make, sun, clock, ist, add, CH: C, mins };
   if (typeof module !== 'undefined') { module.exports = api; return; }
