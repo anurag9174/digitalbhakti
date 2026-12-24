@@ -47,3 +47,5 @@ const T=$('tem');
 if(T)T.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;T.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('yt').hidden=false;
  const f=el('iframe',{src:'https://www.youtube-nocookie.com/embed/live_stream?channel='+b.dataset.ch+'&autoplay=1',title:b.textContent,allow:'autoplay; encrypted-media; fullscreen; picture-in-picture',allowFullscreen:true,referrerPolicy:'strict-origin-when-cross-origin'});$('yt').firstElementChild.replaceChildren(f);$('ych').href='https://www.youtube.com/channel/'+b.dataset.ch+'/live';$('yt').scrollIntoView({block:'center'})});
 })();
+// the promo film: YouTube loads only after a tap
+document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus()}));
